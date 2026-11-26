@@ -40,6 +40,30 @@ describe("signed tokens", () => {
     expect(familyForPasscode("")).toBeNull();
   });
 
+  it("each of the four families has its own password", async () => {
+    vi.stubEnv("FAMILY_PASSCODE", "snow1");
+    vi.stubEnv("PALMBOS_PASSCODE", "snow2");
+    vi.stubEnv("WEBB_PASSCODE", "Gingerbread37");
+    vi.stubEnv("KNAPPE_PASSCODE", "Candycane72");
+    expect(familyForPasscode("gingerbread37")?.id).toBe("webb");
+    expect(familyForPasscode(" CANDYCANE72")?.id).toBe("knappe");
+    expect(familyForPasscode("snow1")?.id).toBe("redder");
+    expect(familyForPasscode("snow2")?.id).toBe("palmbos");
+    expect(await verifyFamilyToken(await signFamilyToken("webb"))).toBe("webb");
+    expect(await verifyFamilyToken(await signFamilyToken("knappe"))).toBe("knappe");
+  });
+
+  it("a new family without its password set is closed in production, others unaffected", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("SESSION_SECRET", "s".repeat(40));
+    vi.stubEnv("FAMILY_PASSCODE", "open");
+    vi.stubEnv("WEBB_PASSCODE", "");
+    vi.stubEnv("KNAPPE_PASSCODE", "");
+    expect(familyForPasscode("gingerbread")).toBeNull();
+    expect(familyForPasscode("candycane")).toBeNull();
+    expect(familyForPasscode("open")?.id).toBe("redder");
+  });
+
   it("a family token remembers which family it is for", async () => {
     vi.stubEnv("FAMILY_PASSCODE", "one");
     vi.stubEnv("PALMBOS_PASSCODE", "two");

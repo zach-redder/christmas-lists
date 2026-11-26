@@ -25,6 +25,8 @@ export default defineConfig({
       PGLITE_DIR: ".pglite-e2e",
       FAMILY_PASSCODE: "Snowman26",
       PALMBOS_PASSCODE: "Tinsel",
+      WEBB_PASSCODE: "Gingerbread37",
+      KNAPPE_PASSCODE: "Candycane72",
       ADMIN_PASSWORD: "Holly-Admin",
       SESSION_SECRET: "e2e-secret-e2e-secret-e2e-secret-e2e-secret",
     },

@@ -13,7 +13,7 @@ Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · Neon Postgres + Drizzle
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000, passwords: snowman (Redder), reindeer (Palmbos)
+npm run dev          # http://localhost:3000, passwords: snowman (Redder), reindeer (Palmbos), gingerbread (Webb), candycane (Knappe)
 ```
 
 No database setup is needed locally: without `DATABASE_URL` the app uses an on-disk PGlite
@@ -63,6 +63,8 @@ anything about lists or gifts. Without `ADMIN_PASSWORD` set, the admin page is c
 4. **Settings → Environment Variables**, add for Production (and Preview):
    - `FAMILY_PASSCODE`: the Redder family password (case-insensitive)
    - `PALMBOS_PASSCODE`: the Palmbos family password (must differ from the others; if unset, that family can't get in)
+   - `WEBB_PASSCODE`: the Webb family password (same rules)
+   - `KNAPPE_PASSCODE`: the Knappe family password (same rules)
    - `ADMIN_PASSWORD`: password for the `/admin` PIN-reset page (case-sensitive)
    - `SESSION_SECRET`: a random string of 32+ characters, e.g. `openssl rand -base64 32`
 5. Redeploy. `npm run build` runs `scripts/migrate.ts` first, which creates/updates the tables.

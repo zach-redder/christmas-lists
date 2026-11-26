@@ -7,6 +7,8 @@ export const FAMILIES = [
   // The original family: existing rows default to "redder" and keep using FAMILY_PASSCODE.
   { id: "redder", name: "Redder", passcodeEnv: "FAMILY_PASSCODE", devPasscode: "snowman" },
   { id: "palmbos", name: "Palmbos", passcodeEnv: "PALMBOS_PASSCODE", devPasscode: "reindeer" },
+  { id: "webb", name: "Webb", passcodeEnv: "WEBB_PASSCODE", devPasscode: "gingerbread" },
+  { id: "knappe", name: "Knappe", passcodeEnv: "KNAPPE_PASSCODE", devPasscode: "candycane" },
 ] as const;
 
 export type Family = (typeof FAMILIES)[number];
